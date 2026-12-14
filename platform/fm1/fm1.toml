@@ -1,0 +1,26 @@
+# JNGL-1 for the M-VAVE FM-1, on fm1-base (tools/build.py; every key is documented at its top)
+name = "JNGL1"                 # the build's file names
+id_prefix = "FM-1_77"          # package identity: dev builds FM-1_7700, releases FM-1_77XXYYZZ
+usb_manufacturer = "JNGL"
+usb_product = "JNGL-1"
+# the synth: every core/ unit compiled apart at -O2 (core is a link to ../../core)
+o2 = ["core/*.c"]
+o2_cflags = ["-DJNGL_FM1"]
+include = ["core"]
+words = "words.tsv"
+companion = true               # a computer can keep the sounds as files and set every parameter
+ble = true                     # Bluetooth MIDI with a computer or phone
+ble_stack = "own"              # fm1-base's own stack (Optimist): no JieLi library, no SDK download
+ble_midi_time = true           # Bluetooth MIDI clock with the sender's timestamps
+midi_stamp = true              # USB / TRS MIDI timestamped on arrival: the arp follows MIDI clock tightly
+# USB audio in and out are on by default: the FM-1 records into a DAW over the cable
+# the site and firmware.json
+tagline = "a '97 jungle synth: 2 oscillators, 32 waves, arp with MIDI sync, dub delay, reverb, lo-fi, chord memory, 85 presets"
+repo = "https://github.com/BizDavis/jngl-1"
+screenshot = "img/jngl1.png"
+install = "https://bizdavis.github.io/jngl-1/install/"
+licence = "MPL-2.0"
+credits = "Designed by BOMB82 in Montréal. Built on fm1-base and felucca-bsp."
+author = "BOMB82"
+description = "JNGL-1, a jungle / drum & bass synth recreating the spirit of the 2005 Junglist VST: two oscillators with 32 waveforms each, ring mod and FM, a stereo filter, pitch-down and pitch-up envelopes, LFO, chorus, bass FX and a limiter, plus an arpeggiator that follows MIDI clock, tempo-synced delay and dub delay, reverb (room / plate / hall / space), a bitcrusher, a vowel filter and an output filter, a sub oscillator, chord memory and a tempo-synced LFO, on a full-colour screen with five themes and a built-in tutorial."
+tags = ["synth"]

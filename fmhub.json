@@ -1,0 +1,12 @@
+{
+  "displayname": "JNGL-1",
+  "author": "BOMB82",
+  "what": "A jungle, drum & bass and rave synth. Two oscillators with 32 waves, a sub, a split stereo filter, pitch dives, a tempo-synced LFO, chord memory and an arpeggiator that follows MIDI clock. Chorus, dub delay, reverb, lo-fi and 85 presets.",
+  "kinds": ["synth"],
+  "devices": ["m-vave-fm-1"],
+  "play": "https://bizdavis.github.io/jngl-1/emu/",
+  "cheat": "https://bizdavis.github.io/jngl-1/JNGL-1-manual.pdf",
+  "image": "docs/img/jngl1.png",
+  "color": "#d9ff00",
+  "sounds": "none"
+}

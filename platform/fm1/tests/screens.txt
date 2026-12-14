@@ -1,0 +1,288 @@
+# JNGL-1 v0.5 in the host simulator: the boot, the tour, every page, the browser, the save screens, ABOUT, the themes.
+#   scripts/sim_fm1.sh   (shots in platform/fm1/build/host/shots/)
+wait 600
+shot 00_boot_term.png
+wait 1800
+shot 01_boot_sleeve.png
+wait 1300
+shot 02_boot_sleeve2.png
+wait 3000
+expect intro 1
+shot 03_boot_waits.png
+tap EDIT
+wait 700
+expect intro 0
+expect tour 1
+shot 04_tour_keys.png
+wait 600
+key 7 down 110
+wait 80
+key 7 up
+key 9 down 110
+wait 80
+key 9 up
+key 11 down 110
+wait 80
+key 11 up
+wait 700
+expect tour 2
+turn PRESET 1
+turn PRESET 1
+turn PRESET 1
+wait 300
+shot 05_tour_preset.png
+tap HOME
+wait 100
+expect tour 0
+turn PRESET -3
+wait 1700
+shot 06_main_reese.png
+key 0 down 110
+wait 150
+turn K1 -6
+wait 40
+shot 07_filter_turn.png
+key 0 up
+tap SEL
+wait 1000
+shot 08_osc1.png
+turn ALGO 22
+wait 150
+shot 08b_wave_view.png
+turn ALGO -22
+wait 1500
+tap EDIT
+wait 40
+shot 09_osc1_alt.png
+tap EDIT
+tap SEL
+wait 40
+shot 10_osc2.png
+tap LFO
+key 4 down 100
+wait 400
+shot 11_lfo.png
+key 4 up
+tap LFO
+wait 40
+shot 12_pitchdn.png
+tap LFO
+wait 40
+shot 13_pitchup.png
+tap ENV
+key 12 down 100
+wait 300
+shot 14_ampenv.png
+key 12 up
+tap ENV
+wait 40
+shot 15_filtenv.png
+tap FX
+wait 40
+shot 16_chorus.png
+tap FX
+turn K4 60
+key 0 down 110
+wait 150
+key 0 up
+wait 200
+shot 16b_delay.png
+expect page 12
+tap FX
+turn K4 40
+wait 40
+shot 16c_reverb.png
+tap FX
+turn K1 -40
+turn K2 -30
+turn K4 60
+wait 40
+shot 16d_lofi.png
+tap FX
+wait 40
+shot 17_bassfx.png
+expect page 9
+tap FX
+turn K1 4
+turn K2 -20
+turn K3 40
+turn K4 30
+key 0 down 110
+wait 200
+key 0 up
+wait 40
+expect page 15
+shot 17a_outfilter_vowel.png
+turn K1 -3
+turn K4 50
+wait 1000
+shot 17c_outfilter_lpf.png
+turn K1 -1
+tap HOME
+tap EDIT
+turn K1 5
+wait 40
+shot 17b_vowel.png
+tap EDIT
+tap GLO
+key 0 down 120
+key 4 down 120
+wait 300
+shot 18_master.png
+key 0 up
+key 4 up
+tap ARP
+wait 40
+expect arp 1
+expect page 11
+key 0 down 110
+key 3 down 110
+key 7 down 110
+wait 700
+expect arpticks 1
+clock 120 15
+expect ext 1
+shot 19_arp.png
+key 0 up
+key 3 up
+key 7 up
+turn K1 2
+turn K2 -1
+wait 1800
+expect ext 0
+shot 20_arp_turned.png
+tap ARP
+wait 40
+expect arp 0
+tap SEL
+tap EDIT
+turn K3 40
+turn K4 1
+expect sub 20
+wait 200
+shot 20b_sub.png
+tap EDIT
+tap LFO
+tap EDIT
+turn K3 5
+expect lfosync 5
+tap EDIT
+turn K1 1
+expect lfosync 6
+turn K1 -20
+expect lfosync 1
+turn K1 4
+wait 600
+shot 20c_lfo_sync.png
+key 0 down 100
+key 4 down 100
+key 7 down 100
+wait 50
+tap SEQ
+wait 50
+expect chord 1
+expect chord2 4
+expect chord3 7
+expect page 16
+key 0 up
+key 4 up
+key 7 up
+wait 50
+key 2 down 100
+wait 900
+expect notes 3
+shot 20d_chord.png
+key 2 up
+tap SEQ
+expect chord 0
+key 2 down 100
+wait 100
+expect notes 1
+key 2 up
+turn PRESET 5
+wait 100
+shot 21_browser.png
+wait 1600
+tap SAVE
+wait 40
+shot 22_save.png
+tap SAVE
+turn K2 4
+turn K1 1
+turn K2 -2
+wait 40
+shot 23_name.png
+tap SAVE
+wait 40
+expect users 1
+tap GLO
+tap GLO
+wait 300
+shot 24_about.png
+tap EDIT
+wait 80
+tap EDIT
+wait 80
+tap EDIT
+wait 400
+expect tour 1
+expect page 0
+shot 25_about_tutorial.png
+tap HOME
+expect tour 0
+tap GLO
+tap GLO
+wait 200
+tap REC
+wait 80
+tap REC
+wait 80
+tap REC
+wait 2500
+shot 25b_egg.png
+expect theme 0
+expect egg 1
+key 3 down 100
+wait 60
+key 3 up
+expect egg 0
+wait 200
+expect page 17
+shot 25c_about_back.png
+tap HOME
+tap REC
+wait 900
+expect theme 1
+shot 26_theme_synapse.png
+tap REC
+wait 900
+shot 27_theme_tracker.png
+tap REC
+wait 900
+shot 28_theme_lorez.png
+tap REC
+wait 900
+shot 28b_theme_st.png
+tap REC
+expect theme 0
+tap PLAY
+expect hold 1
+tap PLAY
+tap OCT+
+wav play.wav
+key 0 down 110
+wait 400
+key 0 up
+wait 300
+wavstop
+wait 3500
+reboot
+wait 4000
+expect intro 1
+tap HOME
+wait 700
+expect intro 0
+expect tour 0
+expect users 1
+expect octave 1
+shot 29_reboot.png

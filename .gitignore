@@ -1,0 +1,5 @@
+fm1-base/
+platform/fm1/build/
+platform/fm1/web/
+.DS_Store
+__pycache__/
